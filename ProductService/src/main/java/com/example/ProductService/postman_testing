@@ -1,0 +1,359 @@
+1. CREATE PRODUCT (POST Request)
+URL & Method:
+text
+POST http://localhost:8080/api/products
+Headers:
+text
+Content-Type: application/json
+Accept: application/json
+Sample JSON Body (Raw):
+json
+{
+    "productName": "Apple MacBook Pro",
+    "productCost": 189000.00
+}
+More Sample Data for Testing:
+json
+{
+    "productName": "Samsung Galaxy S24",
+    "productCost": 125000.00
+}
+json
+{
+    "productName": "Sony Headphones",
+    "productCost": 4500.00
+}
+json
+{
+    "productName": "LG OLED TV",
+    "productCost": 95000.00
+}
+Expected Response (201 Created):
+json
+{
+    "productId": 1,
+    "productName": "Apple MacBook Pro",
+    "productCost": 189000.00
+}
+
+
+
+2. GET ALL PRODUCTS (GET Request)
+URL & Method:
+text
+GET http://localhost:8080/api/products
+Headers:
+text
+Accept: application/json
+Expected Response (200 OK):
+json
+[
+    {
+        "productId": 1,
+        "productName": "Apple MacBook Pro",
+        "productCost": 189000.00
+    },
+    {
+        "productId": 2,
+        "productName": "Samsung Galaxy S24",
+        "productCost": 125000.00
+    },
+    {
+        "productId": 3,
+        "productName": "Sony Headphones",
+        "productCost": 4500.00
+    },
+    {
+        "productId": 4,
+        "productName": "LG OLED TV",
+        "productCost": 95000.00
+    }
+]
+
+
+
+
+3. GET PRODUCT BY ID (GET Request)
+URL & Method:
+text
+GET http://localhost:8080/api/products/1
+(Replace 1 with actual product ID)
+
+Expected Response (200 OK):
+json
+{
+    "productId": 1,
+    "productName": "Apple MacBook Pro",
+    "productCost": 189000.00
+}
+
+
+
+
+
+
+Error Case - Product Not Found:
+text
+GET http://localhost:8080/api/products/999
+Expected Response (404 Not Found):
+
+json
+{
+    "timestamp": "2024-01-15T10:30:00.123+00:00",
+    "status": 404,
+    "error": "Not Found",
+    "message": "Product not found with id: 999",
+    "path": "/api/products/999"
+}
+
+
+
+
+4. GET PRODUCTS COSTING MORE THAN ₹5000
+Method 1: Specific Endpoint for ₹5000
+text
+GET http://localhost:8080/api/products/cost/more-than-5000
+Method 2: Flexible Endpoint with Parameter
+text
+GET http://localhost:8080/api/products/cost/more-than?minCost=5000
+You can also test with different amounts:
+
+text
+GET http://localhost:8080/api/products/cost/more-than?minCost=10000
+text
+GET http://localhost:8080/api/products/cost/more-than?minCost=100000
+Expected Response (with sample data):
+json
+[
+    {
+        "productId": 1,
+        "productName": "Apple MacBook Pro",
+        "productCost": 189000.00
+    },
+    {
+        "productId": 2,
+        "productName": "Samsung Galaxy S24",
+        "productCost": 125000.00
+    },
+    {
+        "productId": 4,
+        "productName": "LG OLED TV",
+        "productCost": 95000.00
+    }
+]
+Note: Sony Headphones (₹4500) won't appear as it's less than ₹5000.
+
+5. UPDATE PRODUCT (PUT Request)
+URL & Method:
+text
+PUT http://localhost:8080/api/products/1
+(Replace 1 with actual product ID)
+
+Headers:
+text
+Content-Type: application/json
+Accept: application/json
+Sample JSON Body:
+json
+{
+    "productName": "Apple MacBook Pro M3 Max",
+    "productCost": 225000.00
+}
+Expected Response (200 OK):
+json
+{
+    "productId": 1,
+    "productName": "Apple MacBook Pro M3 Max",
+    "productCost": 225000.00
+}
+6. DELETE PRODUCT (DELETE Request)
+URL & Method:
+text
+DELETE http://localhost:8080/api/products/3
+Expected Response:
+Status: 204 No Content
+
+Body: No body (empty)
+
+7. VALIDATION TESTING
+Test 1: Empty Product Name
+URL: POST http://localhost:8080/api/products
+
+json
+{
+    "productName": "",
+    "productCost": 50000.00
+}
+Expected Error Response (400 Bad Request):
+
+json
+{
+    "timestamp": "2024-01-15T10:30:00.123+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Validation failed",
+    "errors": [
+        "productName: Product name is required"
+    ]
+}
+Test 2: Negative Product Cost
+json
+{
+    "productName": "Test Product",
+    "productCost": -1000.00
+}
+Expected Error Response:
+
+json
+{
+    "timestamp": "2024-01-15T10:30:00.123+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Validation failed",
+    "errors": [
+        "productCost: Product cost must be greater than or equal to 0"
+    ]
+}
+Test 3: Missing Required Fields
+json
+{
+    "productName": "Test Product"
+}
+Expected Error Response:
+
+json
+{
+    "timestamp": "2024-01-15T10:30:00.123+00:00",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Validation failed",
+    "errors": [
+        "productCost: Product cost is required"
+    ]
+}
+Postman Collection Setup:
+Step 1: Create a New Collection
+Open Postman
+
+Click "Collections" → "New Collection"
+
+Name it "Product Management API"
+
+Step 2: Create Environment Variables (Optional but Recommended)
+Click "Environments" → "New Environment"
+
+Name it "Local Development"
+
+Add variables:
+
+baseUrl: http://localhost:8080
+
+port: 8080
+
+In requests, use: {{baseUrl}}/api/products
+
+Step 3: Create Request Folders
+Create folders for better organization:
+
+CREATE (POST requests)
+
+READ (GET requests)
+
+UPDATE (PUT requests)
+
+DELETE (DELETE requests)
+
+Step 4: Save Sample Responses
+After getting a successful response
+
+Click "Save Response" → "Save as Example"
+
+This helps with documentation
+
+Complete Testing Flow:
+Scenario: Full CRUD Operation Test
+bash
+# Step 1: Create products (POST)
+POST /api/products
+Body: {"productName": "iPhone 15 Pro", "productCost": 135000.00}
+
+# Step 2: Verify creation (GET all)
+GET /api/products
+
+# Step 3: Get specific product (GET by ID)
+GET /api/products/{new_id}
+
+# Step 4: Test cost filter
+GET /api/products/cost/more-than-5000
+
+# Step 5: Update product (PUT)
+PUT /api/products/{new_id}
+Body: {"productName": "iPhone 15 Pro Max", "productCost": 155000.00}
+
+# Step 6: Verify update (GET by ID)
+GET /api/products/{new_id}
+
+# Step 7: Delete product (DELETE)
+DELETE /api/products/{new_id}
+
+# Step 8: Verify deletion (GET by ID - should return 404)
+GET /api/products/{new_id}
+Quick Test Commands (using curl):
+If you want to test quickly from terminal:
+
+bash
+# Create product
+curl -X POST http://localhost:8080/api/products \
+  -H "Content-Type: application/json" \
+  -d '{"productName":"Test Product","productCost":7500.00}'
+
+# Get all products
+curl http://localhost:8080/api/products
+
+# Get products > ₹5000
+curl "http://localhost:8080/api/products/cost/more-than?minCost=5000"
+
+# Get by ID (replace 1 with actual ID)
+curl http://localhost:8080/api/products/1
+
+# Update product
+curl -X PUT http://localhost:8080/api/products/1 \
+  -H "Content-Type: application/json" \
+  -d '{"productName":"Updated Name","productCost":8500.00}'
+
+# Delete product
+curl -X DELETE http://localhost:8080/api/products/1
+Postman Tips & Tricks:
+Use Variables:
+
+Save IDs from responses to variables
+
+Use them in subsequent requests
+
+Tests Tab:
+
+javascript
+// Example test in Postman
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response has product data", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property('productId');
+    pm.expect(jsonData).to.have.property('productName');
+    pm.expect(jsonData).to.have.property('productCost');
+});
+Pre-request Scripts:
+
+javascript
+// Generate dynamic data
+pm.variables.set("productName", "Product_" + Date.now());
+pm.variables.set("productCost", Math.floor(Math.random() * 100000));
+Export Collection:
+
+Click "..." on collection → Export
+
+Share with team or backup
+
+This complete guide will help you thoroughly test all endpoints of your Product Management API in Postman!
